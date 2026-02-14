@@ -1,0 +1,114 @@
+================================================================================
+                    SUPABASE SQL SCHEMA SETUP INSTRUCTIONS
+================================================================================
+
+Your Supabase project is configured! Now you need to create the database tables.
+
+PROJECT DETAILS:
+----------------
+Project Name: AWS SHINJINI
+Project ID:   jenfiuhfmnlylbizfhzd
+Project URL:  https://jenfiuhfmnlylbizfhzd.supabase.co
+
+STEP-BY-STEP INSTRUCTIONS:
+--------------------------
+
+1. OPEN SUPABASE DASHBOARD
+   → Go to: https://supabase.com/dashboard/project/jenfiuhfmnlylbizfhzd
+   → Or: https://supabase.com/dashboard (then select "AWS SHINJINI")
+
+2. OPEN SQL EDITOR
+   → Click "SQL Editor" in the left sidebar
+   → Click "New Query" button
+
+3. COPY THE SQL SCHEMA
+   → Open file: supabase/schema-clean.sql (in this project) ← USE THIS ONE!
+   → Select ALL content (Ctrl+A or Cmd+A)
+   → Copy (Ctrl+C or Cmd+C)
+
+4. PASTE AND RUN
+   → Paste into the SQL Editor in Supabase
+   → Click "Run" button (or press Ctrl+Enter / Cmd+Enter)
+   → Wait 2-3 seconds for completion
+
+5. VERIFY SUCCESS
+   → You should see "Success. No rows returned"
+   → Click "Table Editor" in left sidebar
+   → Verify these 5 tables exist:
+     ✓ profiles
+     ✓ drafts
+     ✓ scheduled_content
+     ✓ analytics
+     ✓ platform_connections
+
+6. CONFIGURE AUTHENTICATION
+   → Click "Authentication" → "Providers"
+   → Ensure "Email" is enabled (toggle ON if needed)
+   → Click "Authentication" → "URL Configuration"
+   → Set Site URL: http://localhost:3000
+   → Add Redirect URLs:
+     - http://localhost:3000/auth/callback
+     - http://localhost:3000/connections/callback
+   → Click "Save"
+
+7. VERIFY SETUP
+   → In your terminal, run: npm run verify-supabase
+   → You should see all green checkmarks ✅
+
+8. START THE APP
+   → Run: npm run dev
+   → Open: http://localhost:3000
+   → Try signing up with your email
+
+================================================================================
+
+WHAT THE SQL SCHEMA CREATES:
+-----------------------------
+
+Tables:
+  • profiles - User profile information (display name, avatar, preferences)
+  • drafts - Content drafts with images, hashtags, and metadata
+  • scheduled_content - Scheduled posts with publish times and status
+  • analytics - Analytics data from social media platforms
+  • platform_connections - OAuth tokens for Twitter, Instagram, Facebook, YouTube
+
+Security:
+  • Row Level Security (RLS) enabled on all tables
+  • Users can only access their own data
+  • Automatic timestamp updates
+  • Proper foreign key constraints
+
+Indexes:
+  • Optimized queries for user data
+  • Fast lookups by date, status, and platform
+  • Efficient analytics queries
+
+================================================================================
+
+TROUBLESHOOTING:
+----------------
+
+❌ "Could not find the table 'public.profiles'"
+   → You haven't run the SQL schema yet. Follow steps 1-5 above.
+
+❌ "permission denied for table"
+   → RLS policies not set up. Make sure you ran the ENTIRE schema.sql file.
+
+❌ Can't sign up or login
+   → Check Authentication settings (step 6)
+   → Verify Site URL is set correctly
+   → Restart dev server: npm run dev
+
+❌ "Invalid API key"
+   → Check .env.local file has correct credentials
+   → No extra spaces or quotes around the key
+
+================================================================================
+
+NEED HELP?
+----------
+• Full guide: See SUPABASE_SETUP.md
+• Quick start: See QUICK_START.md
+• Supabase docs: https://supabase.com/docs
+
+================================================================================
